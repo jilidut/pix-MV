@@ -1,0 +1,96 @@
+[?2004h[01;32mgengqt@user-Super-Server[00m:[01;34m~/latentsplat-live/mvsplat-main[00m$ [7mconda activate venv310p[27mconda activate venv310p
+[?2004l[?2004h(venv310p) [01;32mgengqt@user-Super-Server[00m:[01;34m~/latentsplat-live/mvsplat-main[00m$ [7mCUDA_VISIBLE_DEVICES=0 python [27m[7m-[27m[7mm src.main +experiment=re10k data_loader.train.batch_size=14 trainer.devices=1[27m[ACUDA_VISIBLE_DEVICES=0 python -m src.main +experiment=re10k data_loader.train.batch_size=14 trainer.devices=1
+[?2004l[36mSaving outputs to /home/gengqt/latentsplat-live/mvsplat-main/outputs/2026-03-12/10-10-02.[39m
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+==> Load multi-view transformer backbone checkpoint: checkpoints/gmdepth-scale1-resumeflowthings-scannet-5d9d7964.pth
+Setting up [LPIPS] perceptual loss: trunk [vgg], v[0.1], spatial [off]
+Loading model from: /home/gengqt/.conda/envs/venv310p/lib/python3.10/site-packages/lpips/weights/v0.1/vgg.pth
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+
+  | Name    | Type                 | Params
+-------------------------------------------------
+0 | encoder | EncoderCostVolume    | 12.0 M
+1 | decoder | DecoderSplattingCUDA | 0     
+2 | losses  | ModuleList           | 0     
+-------------------------------------------------
+12.0 M    Trainable params
+0         Non-trainable params
+12.0 M    Total params
+47.823    Total estimated model params size (MB)
+validation step 0; scene = ['1e2a2be2df033527']; context = [[108, 133]]
+Setting up [LPIPS] perceptual loss: trunk [vgg], v[0.1], spatial [off]
+Loading model from: /home/gengqt/.conda/envs/venv310p/lib/python3.10/site-packages/lpips/weights/v0.1/vgg.pth
+[34m[1mwandb[0m: [38;5;178m⢿[0m Encoding video...
+[Am[2K[34m[1mwandb[0m: [38;5;178m⣻[0m Encoding video...
+[Am[2K[34m[1mwandb[0m: [38;5;178m⣽[0m Encoding video...
+[Am[2K[34m[1mwandb[0m: [38;5;178m⣾[0m Encoding video...
+[Am[2K[34m[1mwandb[0m: [38;5;178m⣷[0m Encoding video...
+[Am[2KError executing job with overrides: ['+experiment=re10k', 'data_loader.train.batch_size=14', 'trainer.devices=1']
+Traceback (most recent call last):
+  File "/home/gengqt/latentsplat-live/mvsplat-main/src/model/model_wrapper.py", line 528, in render_video_generic
+    wandb.log(visualizations)
+  File "/home/gengqt/.conda/envs/venv310p/lib/python3.10/site-packages/wandb/sdk/lib/preinit.py", line 38, in preinit_wrapper
+    raise wandb.Error(f"You must call wandb.init() before {name}()")
+wandb.errors.errors.Error: You must call wandb.init() before wandb.log()
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/gengqt/latentsplat-live/mvsplat-main/src/main.py", line 151, in train
+    trainer.fit(model_wrapper, datamodule=data_module, ckpt_path=(
+  File "/home/gengqt/.conda/envs/venv310p/lib/python3.10/site-packages/pytorch_lightning/trainer/trainer.py", line 543, in fit
+    call._call_and_handle_interrupt(
+  File "/home/gengqt/.conda/envs/venv310p/lib/python3.10/site-packages/pytorch_lightning/trainer/call.py", line 44, in _call_and_handle_interrupt
+    return trainer_fn(*args, **kwargs)
+  File "/home/gengqt/.conda/envs/venv310p/lib/python3.10/site-packages/pytorch_lightning/trainer/trainer.py", line 579, in _fit_impl
+    self._run(model, ckpt_path=ckpt_path)
+  File "/home/gengqt/.conda/envs/venv310p/lib/python3.10/site-packages/pytorch_lightning/trainer/trainer.py", line 986, in _run
+    results = self._run_stage()
+  File "/home/gengqt/.conda/envs/venv310p/lib/python3.10/site-packages/pytorch_lightning/trainer/trainer.py", line 1030, in _run_stage
+    self._run_sanity_check()
+  File "/home/gengqt/.conda/envs/venv310p/lib/python3.10/site-packages/pytorch_lightning/trainer/trainer.py", line 1059, in _run_sanity_check
+    val_loop.run()
+  File "/home/gengqt/.conda/envs/venv310p/lib/python3.10/site-packages/pytorch_lightning/loops/utilities.py", line 182, in _decorator
+    return loop_run(self, *args, **kwargs)
+  File "/home/gengqt/.conda/envs/venv310p/lib/python3.10/site-packages/pytorch_lightning/loops/evaluation_loop.py", line 135, in run
+    self._evaluation_step(batch, batch_idx, dataloader_idx, dataloader_iter)
+  File "/home/gengqt/.conda/envs/venv310p/lib/python3.10/site-packages/pytorch_lightning/loops/evaluation_loop.py", line 396, in _evaluation_step
+    output = call._call_strategy_hook(trainer, hook_name, *step_args)
+  File "/home/gengqt/.conda/envs/venv310p/lib/python3.10/site-packages/pytorch_lightning/trainer/call.py", line 309, in _call_strategy_hook
+    output = fn(*args, **kwargs)
+  File "/home/gengqt/.conda/envs/venv310p/lib/python3.10/site-packages/pytorch_lightning/strategies/strategy.py", line 412, in validation_step
+    return self.lightning_module.validation_step(*args, **kwargs)
+  File "/home/gengqt/.conda/envs/venv310p/lib/python3.10/site-packages/lightning_utilities/core/rank_zero.py", line 41, in wrapped_fn
+    return fn(*args, **kwargs)
+  File "/home/gengqt/latentsplat-live/mvsplat-main/src/model/model_wrapper.py", line 358, in validation_step
+    self.render_video_interpolation(batch)
+  File "/home/gengqt/.conda/envs/venv310p/lib/python3.10/site-packages/lightning_utilities/core/rank_zero.py", line 41, in wrapped_fn
+    return fn(*args, **kwargs)
+  File "/home/gengqt/.conda/envs/venv310p/lib/python3.10/site-packages/jaxtyping/decorator.py", line 121, in wrapped_fn
+    return fn(*args, **kwargs)
+  File "<@beartype(src.model.model_wrapper.ModelWrapper.render_video_interpolation) at 0x7ff56b765120>", line 32, in render_video_interpolation
+  File "/home/gengqt/latentsplat-live/mvsplat-main/src/model/model_wrapper.py", line 413, in render_video_interpolation
+    return self.render_video_generic(batch, trajectory_fn, "rgb")
+  File "/home/gengqt/.conda/envs/venv310p/lib/python3.10/site-packages/lightning_utilities/core/rank_zero.py", line 41, in wrapped_fn
+    return fn(*args, **kwargs)
+  File "/home/gengqt/.conda/envs/venv310p/lib/python3.10/site-packages/jaxtyping/decorator.py", line 121, in wrapped_fn
+    return fn(*args, **kwargs)
+  File "<@beartype(src.model.model_wrapper.ModelWrapper.render_video_generic) at 0x7ff56b765630>", line 126, in render_video_generic
+  File "/home/gengqt/latentsplat-live/mvsplat-main/src/model/model_wrapper.py", line 533, in render_video_generic
+    clip = mpy.ImageSequenceClip(list(tensor), fps=value._fps)
+AttributeError: 'Video' object has no attribute '_fps'
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+[?2004h(venv310p) [01;32mgengqt@user-Super-Server[00m:[01;34m~/latentsplat-live/mvsplat-main[00m$ CUDA_VISIBLE_DEVICES=0 python -m src.main +experiment=re10k data_loader.train.batch_size=14 trainer.devices=1[A[7Pconda activate venv310p
+[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C source /home/gengqt/latentsplat-live/latentsplat-v0.1-a100/venv310/bin/activate[A(venv310p) [01;32mgengqt@user-Super-Server[00m:[01;34m~/latentsplat-live/mvsplat-main[00m$ CUDA_VISIBLE_DEVICES=1 python3 -m src.main   +experiment=re10k   trainer.devices=1[A(venv310p) [01;32mgengqt@user-Super-Server[00m:[01;34m~/latentsplat-live/mvsplat-main[00m$ export PYTORCH_CUDA_ALLOC_CONF=[30Pmax_split_size_mb:128[A(venv310p) [01;32mgengqt@user-Super-Server[00m:[01;34m~/latentsplat-live/mvsplat-main[00m$  source /home/gengqt/latentsplat-live/latentsplat-v0.1-a100/venv310/bin/activate[A(venv310p) [01;32mgengqt@user-Super-Server[00m:[01;34m~/latentsplat-live/mvsplat-main[00m$ [8Pconda activate venv310
+[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[K(venv310p) [01;32mgengqt@user-Super-Server[00m:[01;34m~/latentsplat-live/mvsplat-main[00m$ conda activate venv310 source /home/gengqt/latentsplat-live/latentsplat-v0.1-a100/venv310/bin/activate[A(venv310p) [01;32mgengqt@user-Super-Server[00m:[01;34m~/latentsplat-live/mvsplat-main[00m$ watch -n 1 nvidia-smi[K
+[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C source /home/gengqt/latentsplat-live/latentsplat-v0.1-a100/venv310/bin/activate[A(venv310p) [01;32mgengqt@user-Super-Server[00m:[01;34m~/latentsplat-live/mvsplat-main[00m$ [42Pconda activate venv310
+[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C source /home/gengqt/latentsplat-live/latentsplat-v0.1-a100/venv310/bin/activate[A(venv310p) [01;32mgengqt@user-Super-Server[00m:[01;34m~/latentsplat-live/mvsplat-main[00m$ watch -n 1 nvidia-smi[K
+[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[6P# 每 1 秒刷一次 source /home/gengqt/latentsplat-live/latentsplat-v0.1-a100/venv310/bin/activate[A(venv310p) [01;32mgengqt@user-Super-Server[00m:[01;34m~/latentsplat-live/mvsplat-main[00m$ [42Pconda activate venv310
+[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C source /home/gengqt/latentsplat-live/latentsplat-v0.1-a100/venv310/bin/activate^C[?2004l[?2004h[?2004l
+[?2004h(venv310p) [01;32mgengqt@user-Super-Server[00m:[01;34m~/latentsplat-live/mvsplat-main[00m$ CUDA_VISIBLE_DEVICES=0 python -m src.main +experiment=re10k data_loader.train.batch_size=14 trainer.devices=1[A(venv310p) [01;32mgengqt@user-Super-Server[00m:[01;34m~/latentsplat-live/mvsplat-main[00m$ [41Pconda activate venv310p
+[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[CCUDA_VISIBLE_DEVICES=0 python -m src.main +experiment=re10k data_loader.train.batch_size=14 trainer.devices=1[A(venv310p) [01;32mgengqt@user-Super-Server[00m:[01;34m~/latentsplat-live/mvsplat-main[00m$ [K
+[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[K(venv310p) [01;32mgengqt@user-Super-Server[00m:[01;34m~/latentsplat-live/mvsplat-main[00m$ [K(venv310p) [01;32mgengqt@user-Super-Server[00m:[01;34m~/latentsplat-live/mvsplat-main[00m$ CUDA_VISIBLE_DEVICES=0 python -m src.main +experiment=re10k data_loader.train.batch_size=14 trainer.devices=1[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cconda activate venv310p[K source /home/gengqt/latentsplat-live/latentsplat-v0.1-a100/venv310/bin/activate
